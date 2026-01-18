@@ -1,0 +1,75 @@
+/* Przekreślenie dla zakończonych zadań */
+.completed .task-title,
+.completed .task-details p {
+    text-decoration: line-through;
+    color: #9e9e9e; /* szary */
+}
+
+/* Ikona "check" dla zakończonych zadań */
+.completed .complete-btn i {
+    color: #4caf50; /* zielony */
+}
+
+/* Lepsze odstępy dla tagów */
+.task-tags .chip {
+    margin-top: 5px;
+    margin-right: 5px;
+}
+
+/* Aktywny filtr */
+#filters .filter-btn.active {
+    font-weight: bold;
+    color: #1976d2; /* blue darken-2 */
+    border-bottom: 2px solid #1976d2;
+}
+
+/* Poprawki dla przycisków akcji na liście */
+.collection-item .secondary-content {
+    display: flex;
+    align-items: center;
+}
+
+.collection-item .secondary-content .priority-badge {
+    margin-right: 15px;
+}
+
+.collection-item .action-buttons a {
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+/* Dostosowanie zawartości zadania */
+.task-content {
+    /* Pozostawia miejsce na przyciski po lewej i prawej */
+    width: calc(100% - 150px); 
+    display: inline-block;
+}
+
+.task-title {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+/* === NOWY CSS DLA SZYBKICH TAGÓW === */
+#quick-tags-container {
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+#quick-tags-container label {
+    font-size: 0.8rem;
+    color: #9e9e9e; /* Domyślny kolor etykiety Materialize */
+}
+.quick-tag {
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin: 5px 5px 0 0;
+    background-color: #f5f5f5; /* Jaśniejszy chip */
+}
+.quick-tag:hover {
+    background-color: #e0e0e0; /* Ciemniejszy przy najechaniu */
+}
+#auth-status {
+    margin-top: 10px;
+}
+
+/* ================================== */

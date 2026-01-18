@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo Task Manager</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="blue darken-2">
+        <div class="container">
+            <a href="#" class="brand-logo">Task Manager</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- PANEL LOGOWANIA / REJESTRACJI -->
+        <div class="row" id="auth-panel">
+            <div class="col s12">
+                <div class="card">
+                    <div class="card-content">
+                        <span class="card-title">Logowanie</span>
+
+                        <div class="row" style="margin-bottom: 0;">
+                            <div class="input-field col s12 m5">
+                                <input type="email" id="auth-email">
+                                <label for="auth-email">Email</label>
+                            </div>
+                            <div class="input-field col s12 m5">
+                                <input type="password" id="auth-password">
+                                <label for="auth-password">Hasło</label>
+                            </div>
+                            <div class="col s12 m2" style="margin-top: 18px;">
+                                <button class="btn blue darken-2 waves-effect waves-light" id="btn-login">
+                                    Zaloguj
+                                </button>
+                            </div>
+                        </div>
+
+                        <button class="btn grey waves-effect waves-light" id="btn-register">
+                            Załóż konto
+                        </button>
+
+                        <button class="btn red waves-effect waves-light" id="btn-logout" style="display:none;">
+                            Wyloguj
+                        </button>
+
+                        <div class="grey-text" id="auth-status" style="margin-top: 10px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- APLIKACJA (UKRYTA DO MOMENTU ZALOGOWANIA) -->
+        <div class="row" id="app-area" style="display:none;">
+
+            <div class="col s12 m6">
+                <div class="card">
+                    <div class="card-content">
+                        <span class="card-title" id="form-title">Nowe zadanie</span>
+                        <form id="task-form">
+                            <div class="input-field">
+                                <input type="text" id="task-name" required>
+                                <label for="task-name">Nazwa zadania</label>
+                            </div>
+                            <div class="input-field">
+                                <input type="text" id="assignee">
+                                <label for="assignee">Wykonawca</label>
+                            </div>
+                            <div class="row">
+                                <div class="input-field col s6">
+                                    <select id="priority">
+                                        <option value="low" selected>Niski</option>
+                                        <option value="medium">Średni</option>
+                                        <option value="high">Wysoki</option>
+                                    </select>
+                                    <label>Priorytet</label>
+                                </div>
+                                <div class="input-field col s6">
+                                    <input type="text" class="datepicker" id="deadline">
+                                    <label for="deadline">Termin wykonania</label>
+                                </div>
+                            </div>
+
+                            <div class="input-field">
+                                <div class="chips" id="tags"></div>
+                                <label class="active">Tagi (wpisz i naciśnij Enter)</label>
+                            </div>
+
+                            <div id="quick-tags-container">
+                                <label>Szybkie Tagi (kliknij, aby dodać):</label>
+                                <div>
+                                    <span class="chip quick-tag">Zakupy</span>
+                                    <span class="chip quick-tag">Sprzątanie</span>
+                                    <span class="chip quick-tag">Wizyta gości</span>
+                                    <span class="chip quick-tag">Pilne wyjście</span>
+                                    <span class="chip quick-tag">Praca</span>
+                                    <span class="chip quick-tag">Rachunki</span>
+                                    <span class="chip quick-tag">Zdrowie</span>
+                                    <span class="chip quick-tag">Auto</span>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn blue darken-2 waves-effect waves-light" id="add-task-btn">
+                                Dodaj zadanie <i class="material-icons right">send</i>
+                            </button>
+                            <button type="button" class="btn grey waves-effect waves-light" id="cancel-edit-btn" style="display: none;">
+                                Anuluj edycję <i class="material-icons right">cancel</i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col s12 m6">
+                <div class="card">
+                    <div class="card-content">
+                        <span class="card-title">Lista zadań</span>
+                        <div class="row" id="filters">
+                            <div class="col s4">
+                                <a href="#" class="filter-btn active" data-filter="all">Wszystkie</a>
+                            </div>
+                            <div class="col s4">
+                                <a href="#" class="filter-btn" data-filter="active">Aktywne</a>
+                            </div>
+                            <div class="col s4">
+                                <a href="#" class="filter-btn" data-filter="completed">Zakończone</a>
+                            </div>
+                        </div>
+                        <div class="input-field">
+                            <input type="text" id="filter-text" placeholder="Filtruj po nazwie lub wykonawcy...">
+                        </div>
+
+                        <ul class="collection" id="task-list"></ul>
+
+                        <button class="btn red waves-effect waves-light" id="clear-all-btn">
+                            Wyczyść wszystko <i class="material-icons right">delete_sweep</i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- NOTATKI -->
+                <div class="card" id="notes-card">
+                    <div class="card-content">
+                        <span class="card-title">Notatki</span>
+
+                        <div class="input-field">
+                            <input type="text" id="note-title">
+                            <label for="note-title">Tytuł notatki</label>
+                        </div>
+
+                        <div class="input-field">
+                            <textarea id="note-content" class="materialize-textarea"></textarea>
+                            <label for="note-content">Treść</label>
+                        </div>
+
+                        <button class="btn blue darken-2 waves-effect waves-light" id="add-note-btn">
+                            Zapisz notatkę <i class="material-icons right">note_add</i>
+                        </button>
+
+                        <ul class="collection" id="notes-list" style="margin-top: 15px;"></ul>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>
